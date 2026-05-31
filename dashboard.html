@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang='es'>
+<head>
+  <meta charset='UTF-8' />
+  <title>Panel Principal</title>
+  <link rel='stylesheet' href='styles/main.css' />
+</head>
+<body class='dashboard-page'>
+  <header class='topbar'>
+    <div class='topbar-left'>
+      <span class='app-name'>Sistema de Productos</span>
+    </div>
+    <div class='topbar-right'>
+      <span id='welcome-msg'>Bienvenido</span>
+      <button class='btn-logout' onclick='logout()'> Salir del sistema</button>
+    </div>
+  </header>
+  <main class='dashboard-main'>
+    <h2 class='dashboard-title'>Panel Principal</h2>
+    <p class='dashboard-subtitle'>Selecciona una opción</p>
+    <div class='menu-grid'>
+      <div class='menu-card' onclick="window.location.href='search.html'">
+        <h3>Buscador de Productos</h3>
+        <p>Busca productos por código</p>
+        <span class='menu-arrow'>→</span>
+      </div>
+    </div>
+  </main>
+  <script>
+    const user = sessionStorage.getItem('user');
+    if (!user) window.location.href = 'index.html';
+    document.getElementById('welcome-msg').textContent = `Hola, ${user}`;
+    function logout() {
+      sessionStorage.removeItem('user');
+      window.location.href = 'index.html';
+    }
+
+ </script>
+</body>
+</html>
+
